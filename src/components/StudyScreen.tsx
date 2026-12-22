@@ -4,6 +4,7 @@ import {
   Check,
   Eye,
   EyeOff,
+  Search,
   SkipForward,
   Undo2,
   X,
@@ -24,6 +25,18 @@ interface StudyScreenProps {
   onAnswer: (result: AnswerResult) => void;
   onUndo: () => void;
   onExit: () => void;
+}
+
+export const GOOGLE_SEARCH_WINDOW_NAME = 'nasumon_google_search';
+
+export function buildGoogleSearchUrl(questionText: string): string {
+  return `https://www.google.com/search?q=${encodeURIComponent(questionText)}`;
+}
+
+export function openGoogleSearch(questionText: string): void {
+  const url = buildGoogleSearchUrl(questionText);
+  const popup = window.open(url, GOOGLE_SEARCH_WINDOW_NAME);
+  popup?.focus?.();
 }
 
 export const StudyScreen: React.FC<StudyScreenProps> = ({
@@ -192,6 +205,17 @@ export const StudyScreen: React.FC<StudyScreenProps> = ({
             スキップ
           </button>
         </section>
+
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => openGoogleSearch(currentQuestion.questionText)}
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border border-[#E5E0EE] bg-white px-4 py-2.5 text-sm font-semibold text-[#4A3F60] transition-colors hover:bg-[#F4F1FA] hover:text-[#6D28D9] active:scale-[0.98] sm:w-auto sm:min-w-[200px] whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6D28D9]"
+          >
+            <Search className="h-4 w-4 shrink-0" />
+            Googleで検索
+          </button>
+        </div>
 
         {/* 3. 回答（タップで見えるようにする） */}
         <section aria-label="回答">
